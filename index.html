@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="description" content="Bruket sätter AI i drift i svenska småföretag: fast pris, ett mål vi kommer överens om och ett verktyg i drift på veckor.">
+<title>Bruket webbplatsutkast</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a small company's website, calm and confident, Swedish plainness
+   IDEA a Swedish bruk: a falu-red works with white corner boards, a yard and a belt
+   PICTURE the works hall taking in mail, PDFs and drawings on a belt and sending out finished orders
+   COLOUR white ground, falu red fields, iron charcoal ink, ochre accent; night is the bruk after dark with lit windows
+   TYPE Archivo semi-condensed 800 for display, Archivo 400 for text
+   LAYOUT title left with three offer facts right, scene full-bleed beneath; phone: title, scene, facts */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#121416);
+--ink:light-dark(#1d1b19,#f1ede6);
+--muted:light-dark(#57524c,#b9b2a8);
+--line:light-dark(#e2ddd6,#2d3034);
+--panel:light-dark(#f4f4f2,#1a1d20);
+--red:#a3281c;
+--redtext:light-dark(#a3281c,#ff8f80);
+--ochre:#e3a72f;
+--iron:#1d1b19;
+--sky1:light-dark(#c9dfeb,#0b1424);
+--sky2:light-dark(#f1f7fa,#1d2739);
+--sun:light-dark(#fff0b0,#e6eaf0);
+--hill2:light-dark(#a7bec4,#1b2731);
+--hill1:light-dark(#71907f,#15201c);
+--pine:light-dark(#2e5444,#0d1713);
+--roof:light-dark(#3a3a3c,#26272a);
+--brick:light-dark(#7b3326,#52221a);
+--win:light-dark(#bfd8e4,#f2b84b);
+--trim:light-dark(#ffffff,#d9d4cc);
+--interior:light-dark(#2a2624,#09090a);
+--belt:#2e2c2a;
+--ground:light-dark(#3b3835,#1b1a19);
+--smoke:light-dark(#ffffff,#4d5765);
+}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,system-ui,sans-serif;font-stretch:86%;font-weight:800;line-height:1.05;letter-spacing:-.02em;text-wrap:balance;margin:0}
+h1{font-size:clamp(34px,4.6vw,56px)}
+h2{font-size:clamp(28px,3.2vw,42px)}
+h3{font-size:20px;letter-spacing:-.01em}
+p{margin:0}
+a{color:var(--redtext)}
+.band{padding-block:clamp(36px,5vw,72px);padding-inline:max(5vw,16px)}
+.bx{padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin-inline:auto}
+.draft{background:var(--ochre);color:var(--iron);font-size:14px;padding:8px max(5vw,16px)}
+.draft a{color:var(--iron);font-weight:700}
+.nav{display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px;padding-block:18px}
+.logo{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font-weight:800;font-stretch:86%;font-size:24px;letter-spacing:-.02em}
+.logo svg{width:34px;height:30px}
+.nav nav{display:flex;flex-wrap:wrap;gap:6px 22px;margin-inline-start:auto}
+.nav nav a{color:var(--ink);text-decoration:none;font-weight:500}
+.nav nav a:hover{color:var(--redtext);text-decoration:underline}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 22px;border-radius:6px;background:var(--red);color:#fff;font-weight:700;text-decoration:none;border:2px solid var(--red);font-size:16px;font-family:inherit;cursor:pointer}
+.btn:hover{background:#8a2117;border-color:#8a2117}
+.btn.ghost{background:transparent;color:var(--redtext);border-color:currentColor}
+.btn.ghost:hover{background:color-mix(in srgb,var(--red) 10%,transparent)}
+.btn.small{min-height:44px;padding:8px 16px}
+a:focus-visible,button:focus-visible{outline:3px solid var(--ochre);outline-offset:3px}
+.first{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);grid-template-areas:"copy facts" "scene scene"}
+.copy{grid-area:copy;padding-block:clamp(20px,3vw,40px) clamp(24px,3vw,40px)}
+.copy .lead{margin-top:18px;font-size:18px;max-width:58ch;color:var(--muted)}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.facts{grid-area:facts;margin:0;align-self:center;display:grid;gap:0;padding-block:20px}
+.facts div{padding:14px 0;border-top:1px solid var(--line)}
+.facts div:first-child{border-top:0}
+.facts dt{font-weight:800;font-stretch:86%;font-size:clamp(28px,3vw,38px);line-height:1.1;color:var(--redtext);white-space:nowrap}
+.facts dd{margin:2px 0 0;color:var(--muted)}
+.scene{grid-area:scene;margin:0}
+.fig{position:relative;height:clamp(320px,38vw,460px)}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.scene figcaption{background:var(--ground);color:#f1ede6;padding-bottom:16px;font-size:15px}
+@media(min-width:760px){.scene figcaption{display:none}}
+.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:16px 48px;align-items:end;margin-bottom:32px}
+.head p{color:var(--muted);max-width:62ch}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse}
+th{text-align:left;font-size:14px;font-weight:600;color:var(--muted);padding:10px 16px 10px 0;border-bottom:2px solid var(--ink)}
+td{padding:16px 16px 16px 0;border-bottom:1px solid var(--line);vertical-align:top}
+td:first-child{font-weight:700;font-size:18px;width:22%}
+td:last-child{color:var(--redtext);font-weight:600;width:24%}
+.panel{background:var(--panel)}
+.route{list-style:none;margin:36px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0 24px}
+.route li{position:relative;border-top:4px solid var(--red);padding-top:28px}
+.route li:last-child{border-top-style:dashed}
+.route li::before{content:"";position:absolute;top:-13px;left:0;width:22px;height:22px;border-radius:50%;background:var(--bg);border:4px solid var(--red)}
+.route li.core::before{background:var(--ochre)}
+.route .term{font-weight:700;color:var(--redtext);margin:6px 0 8px;white-space:nowrap}
+.route p:last-child{color:var(--muted)}
+.principles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;margin-top:32px}
+.principles div{border-top:2px solid var(--ink);padding-top:16px}
+.principles p{margin-top:8px;color:var(--muted)}
+.systems{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:16px 48px;margin-top:56px;padding-top:40px;border-top:1px solid var(--line)}
+.systems p{color:var(--muted);margin-top:10px}
+.chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px;align-content:start}
+.chips li{border:1.5px solid var(--line);border-radius:6px;padding:8px 14px;font-weight:600}
+.red{background:var(--red);color:#fff}
+.red a{color:#fff}
+.fund{display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px 56px;align-items:start}
+.fund .big{font-weight:800;font-stretch:80%;font-size:clamp(72px,11vw,150px);line-height:.9;letter-spacing:-.03em;white-space:nowrap}
+.fund p{max-width:64ch;margin-top:14px}
+.fund .src{font-size:14px;opacity:.95}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 64px}
+.two p{margin-top:14px;max-width:60ch}
+.two .note{color:var(--muted)}
+.faq{margin:28px 0 0;display:grid;gap:0}
+.faq div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:6px 48px;padding:18px 0;border-top:1px solid var(--line)}
+.faq dt{font-weight:700;font-size:18px}
+.faq dd{margin:0;color:var(--muted)}
+.iron{background:var(--iron);color:#f1ede6}
+.contact{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px 56px;align-items:end}
+.contact p{margin-top:14px;color:#d6d0c7;max-width:56ch}
+.mail{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px}
+.mail span{font-size:clamp(24px,3vw,34px);font-weight:800;font-stretch:86%;user-select:all;overflow-wrap:anywhere}
+.mail button{background:var(--ochre);border-color:var(--ochre);color:var(--iron)}
+.mail button:hover{background:#cf9420;border-color:#cf9420}
+.foot{display:flex;flex-wrap:wrap;gap:8px 28px;padding-block:22px;font-size:14px;color:var(--muted)}
+.foot strong{color:var(--ink)}
+@media(max-width:760px){
+.nav .btn{margin-inline-start:auto}
+.nav nav{order:3;width:100%;margin-inline-start:0}
+}
+@media(max-width:1000px){
+.route{grid-template-columns:minmax(0,1fr);gap:0}
+.route li{border-top:0;border-left:4px solid var(--red);padding:0 0 28px 28px}
+.route li:last-child{border-left-style:dashed}
+.route li::before{top:-2px;left:-13px}
+.principles{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:900px){
+.first{grid-template-columns:minmax(0,1fr);grid-template-areas:"copy" "scene" "facts"}
+.facts{grid-template-columns:repeat(3,minmax(0,1fr));gap:0 20px;padding-block:8px 0}
+.facts div{border-top:0}
+.head,.systems,.contact,.two{grid-template-columns:minmax(0,1fr)}
+.fund{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:600px){
+body{font-size:16px}
+.copy .lead{font-size:16.5px}
+.facts{grid-template-columns:minmax(0,1fr)}
+.facts div{border-top:1px solid var(--line)}
+.facts div:first-child{border-top:0}
+.principles{grid-template-columns:minmax(0,1fr)}
+.faq div{grid-template-columns:minmax(0,1fr)}
+table{font-size:15px}
+.stack thead{display:none}
+.stack tr{display:grid;padding-block:12px;border-bottom:1px solid var(--line)}
+.stack td{display:block;border:0;padding:3px 0;width:auto}
+.stack td:not(:first-child)::before{content:attr(data-l) ": ";font-weight:600;color:var(--muted)}
+}
+</style>
+</head>
+<body>
+<div class="draft">Utkast. Namnet Bruket och domänen bruket.ai är inte registrerade än, och priser och team är inte satta.</div>
+
+<header class="nav bx">
+  <a class="logo" href="#top" aria-label="Bruket, till början">
+    <svg viewBox="0 0 34 30" aria-hidden="true"><rect x="25" y="2" width="5" height="26" fill="#a3281c"/><path d="M2 28V14l8-6v6l8-6v6l8-6v20Z" fill="#a3281c"/><rect x="6" y="19" width="5" height="6" fill="#fff"/><rect x="15" y="19" width="5" height="6" fill="#fff"/></svg>
+    Bruket
+  </a>
+  <nav aria-label="Huvudmeny">
+    <a href="#anvandning">Användning</a>
+    <a href="#arbetssatt">Så jobbar vi</a>
+    <a href="#finansiering">Finansiering</a>
+    <a href="#om">Om oss</a>
+  </nav>
+  <a class="btn small" href="#kontakt">Boka genomgång</a>
+</header>
+
+<main id="top">
+<section class="first">
+  <div class="copy bx">
+    <h1>Vi sätter AI i drift i svenska småföretag.</h1>
+    <p class="lead">Vi hittar processen där AI lönar sig, bygger in den i systemen ni redan har och ser till att den fungerar varje dag. Fast pris, ett mål vi kommer överens om och ett verktyg i drift på veckor.</p>
+    <div class="ctas">
+      <a class="btn" href="#kontakt">Boka en kostnadsfri genomgång</a>
+      <a class="btn ghost" href="#anvandning">Se var AI gör nytta</a>
+    </div>
+  </div>
+  <dl class="facts bx">
+    <div><dt>60 min</dt><dd>kostnadsfri genomgång av era flöden</dd></div>
+    <div><dt>4–6 veckor</dt><dd>från start till verktyg i daglig drift</dd></div>
+    <div><dt>Ett mål</dt><dd>skrivet i avtalet innan vi börjar</dd></div>
+  </dl>
+  <figure class="scene">
+    <div class="fig" id="sceneBox"><svg id="scene" role="img" aria-label="Ett falurött bruk där ett transportband för in mejl, PDF:er och ritningar och för ut färdiga, kontrollerade order"></svg></div>
+    <figcaption class="bx">Mejl, PDF:er och ritningar in. Färdiga order, offerter och svar ut, granskade av er personal.</figcaption>
+  </figure>
+</section>
+
+<section class="band" id="anvandning">
+  <div class="wrap">
+    <div class="head">
+      <h2>Börja där timmarna försvinner</h2>
+      <p>Hos de flesta småföretag sitter tidstjuvarna på kontoret: offerter, order och frågor som någon måste läsa, tolka och skriva in. Där är dagens AI pålitlig nog att använda redan nu.</p>
+    </div>
+    <div class="scroll">
+      <table class="stack">
+        <thead><tr><th>Område</th><th>Vad AI:n gör</th><th>Vi mäter</th></tr></thead>
+        <tbody>
+          <tr><td>Offerter</td><td data-l="Gör">Läser förfrågningar, ritningar och specifikationer och tar fram ett offertutkast från prislistor och tidigare jobb.</td><td data-l="Mäts i">Timmar per offert, svarstid</td></tr>
+          <tr><td>Orderinläsning</td><td data-l="Gör">Gör om order som kommer som mejl eller PDF till order i affärssystemet. En person godkänner innan något bokas.</td><td data-l="Mäts i">Minuter per order, fel per månad</td></tr>
+          <tr><td>Kundtjänst och intern kunskap</td><td data-l="Gör">Svarar ur manualer, rutiner, ISO-dokument och tidigare ärenden, med källan till varje svar.</td><td data-l="Mäts i">Svarstid, andel lösta direkt</td></tr>
+          <tr><td>Dokumentation</td><td data-l="Gör">Skriver utkast till arbetsinstruktioner, produktblad och översättningar till engelska och tyska.</td><td data-l="Mäts i">Timmar per dokument</td></tr>
+          <tr><td>Ekonomi och inköp</td><td data-l="Gör">Konterar leverantörsfakturor, jämför leverantörspriser och påminner om förfallna betalningar.</td><td data-l="Mäts i">Timmar per månad</td></tr>
+          <tr><td>Produktion</td><td data-l="Gör">Visuell kvalitetskontroll, underhållsloggar och planeringsstöd, tillsammans med partner.</td><td data-l="Mäts i">Kassation, stillestånd</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="band panel" id="arbetssatt">
+  <div class="wrap">
+    <h2>Små steg med fast pris. Ni kan stanna efter vilket som helst.</h2>
+    <ol class="route">
+      <li><h3>Genomgång</h3><p class="term">Kostnadsfri, 60 min</p><p>Vi går igenom era flöden på plats eller i video och lämnar tre konkreta idéer med en grov uppskattning av effekten.</p></li>
+      <li><h3>Kartläggning</h3><p class="term">Fast pris, 1–2 dagar</p><p>Processer, data, system och GDPR. Inom en vecka får ni en skriftlig plan med kalkyl för det bästa området.</p></li>
+      <li class="core"><h3>Pilot</h3><p class="term">Fast pris, 4–6 veckor</p><p>Vi bygger in ett verktyg i era system och sätter det i daglig drift. Målet skrivs in i avtalet innan vi börjar.</p></li>
+      <li><h3>Drift</h3><p class="term">Månadsavgift</p><p>Vi övervakar, rättar, uppdaterar modeller och rapporterar varje månad mot målet.</p></li>
+      <li><h3>Nästa steg</h3><p class="term">När ni vill</p><p>Nästa process, avdelning eller anläggning, med samma metod.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="band" id="varfor">
+  <div class="wrap">
+    <h2>Därför Bruket</h2>
+    <div class="principles">
+      <div><h3>Problemet först</h3><p>Vi börjar i ett mätbart problem, som timmar per offert, och väljer tekniken sist.</p></div>
+      <div><h3>Leverantörsoberoende</h3><p>Vi väljer modell och verktyg efter uppgiften. Ni kan byta när ni vill, utan inlåsande licenser.</p></div>
+      <div><h3>Data stannar i EU</h3><p>Drift på servrar inom EU, och ett personuppgiftsbiträdesavtal enligt GDPR ingår alltid.</p></div>
+      <div><h3>Mätt, inte lovat</h3><p>Varje pilot har ett mål på papper. Siffror visar vi först när de är uppmätta hos er.</p></div>
+    </div>
+    <div class="systems">
+      <div><h3>Vi bygger på det ni redan har</h3><p>Inga nya plattformar att lära sig. AI:n arbetar i affärssystemet, mejlen och dokumenten ni använder i dag. Några av systemen vi arbetar mot:</p></div>
+      <ul class="chips">
+        <li>Monitor ERP</li><li>Visma</li><li>Fortnox</li><li>Business Central</li><li>Microsoft 365</li><li>Google Workspace</li><li>Delade mappar och Excel</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="band red" id="finansiering">
+  <div class="wrap fund">
+    <p class="big">50 %</p>
+    <div>
+      <h2>Regionen kan betala upp till hälften</h2>
+      <p>Flera regioner ger små och medelstora företag checkar för externa insatser inom digitalisering och AI. I Östergötland ger 2027 års check 50 000–100 000 kr, högst 50 % av kostnaden. Ansökan öppnar den 4 januari och stänger den 29 januari 2027.</p>
+      <p>Vi hjälper er att avgränsa piloten och skriva ansökan. Arbetet startar efter beslutet. Checkarna betalar inte licenser eller utbildning, så de står på egna rader i vår offert.</p>
+      <p class="src">Källa: <a href="https://www.almi.se/regioner/ostergotland/nyheter/affarsutvecklingscheckar-2026/">Almi Östergötland</a>, november 2026. Andra regioner har egna belopp och datum.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="om">
+  <div class="wrap two">
+    <div id="skolan">
+      <h2>AI-skolan</h2>
+      <p>Halvdagar för personal och ledning om hur man använder AI säkert i vardagen: vad som får klistras in, hur man granskar svaren och var gränserna går.</p>
+      <p class="note">EU:s AI-förordning kräver att företag som använder AI vidtar åtgärder för personalens AI-kunnighet (artikel 4). Kravet finns kvar efter ändringarna i juli 2026, och AI-skolan är ett konkret sätt att uppfylla det.</p>
+    </div>
+    <div>
+      <h2>Vilka vi är</h2>
+      <p>Bruket startas av Ogün Gündogdu, AI-ingenjör och spelutvecklare i Stockholm. Han har åtta års erfarenhet av Unity och C#, har nått över 10 miljoner spelare, byggt över 100 prototyper och har fem webbappar i drift. I dag bygger han AI-funktioner och agenter.</p>
+      <p class="note">Ett bruk var platsen där en bygd förädlade sitt råmaterial tillsammans. Ordet betyder också användning. Båda delarna är det vi gör.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band panel" id="fragor">
+  <div class="wrap">
+    <h2>Vanliga frågor</h2>
+    <dl class="faq">
+      <div><dt>Behöver vi ha ordning på vår data först?</dt><dd>Nej. Kartläggningen visar vilken data som räcker för första steget. Ofta räcker mejlen, PDF:erna och affärssystemet som de är.</dd></div>
+      <div><dt>Var hamnar vår data?</dt><dd>På servrar inom EU, och vi skriver ett personuppgiftsbiträdesavtal. Vi väljer leverantörer som inte tränar sina modeller på er data.</dd></div>
+      <div><dt>Vad kostar det?</dt><dd>Genomgången är kostnadsfri. Kartläggning och pilot har fasta priser som ni får innan ni bestämmer er. Drift är en månadsavgift.</dd></div>
+      <div><dt>Vad händer om piloten inte når målet?</dt><dd>Då vet ni det efter sex veckor i stället för efter ett år, och ni får en rapport om varför och vad som skulle krävas.</dd></div>
+      <div><dt>Måste personalen lära sig ett nytt system?</dt><dd>Nej. Verktyget arbetar i systemen de redan använder, och AI-skolan ger dem grunderna.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="band iron" id="kontakt">
+  <div class="wrap contact">
+    <div>
+      <h2>Boka en kostnadsfri AI-genomgång</h2>
+      <p>Skriv några rader om vad som tar mest tid hos er, så föreslår vi en tid. Genomgången tar en timme och förpliktar er inte till något.</p>
+    </div>
+    <div class="mail">
+      <span id="addr">hej@bruket.ai</span>
+      <button class="btn" id="copy" type="button">Kopiera adressen</button>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot bx">
+  <strong>Bruket</strong>
+  <span>AI i drift för svenska småföretag</span>
+  <span>Stockholm</span>
+  <span>hej@bruket.ai</span>
+  <span>Organisationsnummer anges när företaget är registrerat.</span>
+</footer>
+
+<script>
+{
+const box=document.getElementById('sceneBox');
+const s=document.getElementById('scene');
+const mq=matchMedia('(prefers-reduced-motion: reduce)');
+const SP=118,SPEED=34;
+let items=[],G=null,off=0,lastT=0,raf=0;
+const seeded=n=>{let x=n;return()=>{x=x*16807%2147483647;return(x-1)/2147483646}};
+const paper=r=>{
+  const rot=(r()*24-12).toFixed(1);
+  if(r()<0.35)return `<g transform="rotate(${rot} 0 -11)"><rect x="-16" y="-22" width="32" height="22" rx="2" fill="#fff" stroke="#8a847c" stroke-width="1.2"/><path d="M-16 -22 L0 -10 L16 -22" fill="none" stroke="#8a847c" stroke-width="1.2"/></g>`;
+  let l='';
+  for(let k=0;k<4;k++){const y=-26+k*6;const w=10+r()*8;l+=`<path d="M-8 ${y} q${(w/4).toFixed(1)} -2 ${(w/2).toFixed(1)} 0 t${(w/2).toFixed(1)} 0" fill="none" stroke="#9b958d" stroke-width="1.3"/>`}
+  return `<g transform="rotate(${rot} 0 -16)"><rect x="-12" y="-32" width="24" height="32" rx="1.5" fill="#fff" stroke="#8a847c" stroke-width="1.2"/>${l}</g>`;
+};
+const card=`<rect x="-17" y="-26" width="34" height="26" rx="2.5" fill="#fff" stroke="#8a847c" stroke-width="1.2"/><path d="M-17 -20 v-3.5 a2.5 2.5 0 0 1 2.5 -2.5 h29 a2.5 2.5 0 0 1 2.5 2.5 v3.5 Z" fill="#e3a72f"/><path d="M-7 -10 l5 5 l10 -10" fill="none" stroke="#a3281c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`;
+const yAt=(b,a,c,f,x)=>b-a*Math.sin(x/170+f)-c*Math.sin(x/61+f*2);
+const draw=()=>{
+  const W=box.clientWidth,H=box.clientHeight;
+  if(!W||!H)return;
+  const g=Math.round(H*0.8);
+  const hw=Math.round(Math.min(Math.max(W*0.46,250),580));
+  const hx=Math.round((W-hw)/2);
+  const hh=Math.round(Math.min(H*0.44,250));
+  const hy=g-hh;
+  const tn=hw>420?5:4,tw=hw/tn,rh=Math.round(Math.min(hh*0.26,58));
+  const dw=Math.round(Math.max(hw*0.13,40)),dh=Math.round(Math.min(hh*0.36,70));
+  const dl=hx+Math.round(hw*0.06),dr=hx+hw-Math.round(hw*0.06)-dw;
+  G={W,g,hx,hw};
+  const r=seeded(7);
+  const hill=(b,a,c,f)=>{let d=`M0 ${H} L0 ${yAt(b,a,c,f,0).toFixed(1)}`;for(let x=20;x<=W+20;x+=20)d+=` L${x} ${yAt(b,a,c,f,x).toFixed(1)}`;return d+` L${W+20} ${H} Z`};
+  const fb=g-H*0.40,nb=g-H*0.27;
+  let pines='';
+  for(let i=0,n=Math.ceil(W/16)+1;i<n;i++){
+    const x=i*16+r()*10,y=yAt(nb,10,6,1.3,x)+8,h=22+r()*30,w=h*0.42;
+    pines+=`<path d="M${x.toFixed(1)} ${(y-h).toFixed(1)} L${(x+w/2).toFixed(1)} ${y.toFixed(1)} L${(x-w/2).toFixed(1)} ${y.toFixed(1)} Z" fill="var(--pine)" opacity="${(0.72+r()*0.28).toFixed(2)}"/>`;
+  }
+  const cx=hx+Math.round(hw*0.74),cw=Math.max(14,Math.round(hw*0.06)),ct=hy-Math.round(hh*0.62);
+  let smoke='';
+  for(let k=0;k<4;k++)smoke+=`<circle cx="${cx+cw/2+k*14}" cy="${ct-12-k*16}" r="${7+k*4}" fill="var(--smoke)" opacity="${(0.55-k*0.12).toFixed(2)}"/>`;
+  const wall=`M${hx} ${hy} h${hw} v${hh} h${-hw} Z M${dl} ${g} v${-dh} h${dw} v${dh} Z M${dr} ${g} v${-dh} h${dw} v${dh} Z`;
+  let roof='';
+  for(let i=0;i<tn;i++){const x0=hx+i*tw;roof+=`<path d="M${x0.toFixed(1)} ${hy} V${hy-rh} L${(x0+tw).toFixed(1)} ${hy} Z" fill="var(--roof)"/><rect x="${(x0+3).toFixed(1)}" y="${hy-rh+8}" width="6" height="${rh-10}" fill="var(--win)"/>`}
+  const ww=26,wht=Math.round(Math.min(34,hh*0.22)),gap=18;
+  const span=dr-(dl+dw)-24,nw=Math.max(0,Math.min(6,Math.floor((span+gap)/(ww+gap))));
+  const wx0=dl+dw+12+(span-(nw*ww+(nw-1)*gap))/2,wy=hy+Math.round(hh*0.47);
+  let wins='';
+  for(let i=0;i<nw;i++){const x=Math.round(wx0+i*(ww+gap));wins+=`<rect x="${x}" y="${wy}" width="${ww}" height="${wht}" fill="var(--win)" stroke="var(--trim)" stroke-width="3"/><path d="M${x+ww/2} ${wy} v${wht} M${x} ${wy+wht/2} h${ww}" stroke="var(--trim)" stroke-width="2"/>`}
+  const sw=Math.round(Math.min(hw*0.5,260)),sh=Math.round(Math.max(26,Math.min(hw*0.09,44))),sx=hx+(hw-sw)/2,sy=hy+Math.round(hh*0.12);
+  const fs=Math.max(14,Math.round(sh*0.6));
+  let rollers='';
+  for(let x=8;x<W;x+=24)rollers+=`<circle cx="${x}" cy="${g-6}" r="3.5" fill="#6b655e"/>`;
+  let legs='';
+  for(let x=40;x<W;x+=120)legs+=`<rect x="${x}" y="${g}" width="6" height="12" fill="var(--belt)"/>`;
+  const cnt=Math.ceil((W+SP)/SP)+2,rr=seeded(11);
+  let its='';
+  for(let i=0;i<cnt;i++)its+=`<g class="it"><g>${paper(rr)}</g><g style="display:none">${card}</g></g>`;
+  let labels='';
+  if(W>=760){
+    const ly=g+Math.round((H-g)/2)+5;
+    labels=`<text x="${Math.round(hx/2)}" y="${ly}" text-anchor="middle" fill="#f1ede6" font-size="14" font-weight="600" font-family="Archivo, sans-serif">Mejl, PDF:er, ritningar</text><text x="${Math.round((hx+hw+W)/2)}" y="${ly}" text-anchor="middle" fill="#f1ede6" font-size="14" font-weight="600" font-family="Archivo, sans-serif">Klart i affärssystemet</text>`;
+  }
+  s.innerHTML=`<defs>
+<linearGradient id="skyG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--sky1)"/><stop offset="1" style="stop-color:var(--sky2)"/></linearGradient>
+<pattern id="boards" width="10" height="10" patternUnits="userSpaceOnUse"><rect width="1.4" height="10" fill="#000" opacity=".16"/></pattern>
+<linearGradient id="shade" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".12"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".2"/></linearGradient>
+</defs>
+<rect width="${W}" height="${H}" fill="url(#skyG)"/>
+<circle cx="${Math.round(W*0.85)}" cy="${Math.round(H*0.2)}" r="${Math.round(Math.min(30,H*0.08))}" fill="var(--sun)"/>
+<path d="${hill(fb,16,8,0.4)}" fill="var(--hill2)"/>
+<path d="${hill(nb,10,6,1.3)}" fill="var(--hill1)"/>
+${pines}
+${smoke}
+<rect x="${cx}" y="${ct}" width="${cw}" height="${g-ct}" fill="var(--brick)"/>
+<rect x="${(cx+cw*0.6).toFixed(1)}" y="${ct}" width="${(cw*0.4).toFixed(1)}" height="${g-ct}" fill="#000" opacity=".2"/>
+<rect x="${cx-3}" y="${ct}" width="${cw+6}" height="7" fill="var(--roof)"/>
+<rect x="${hx}" y="${hy}" width="${hw}" height="${hh}" fill="var(--interior)"/>
+<rect x="0" y="${g}" width="${W}" height="${H-g}" fill="var(--ground)"/>
+${legs}
+<rect x="0" y="${g-12}" width="${W}" height="12" fill="var(--belt)"/>
+<rect x="0" y="${g-12}" width="${W}" height="2" fill="#5a554f"/>
+${rollers}
+<g id="items">${its}</g>
+<path d="${wall}" fill="var(--red)" fill-rule="evenodd"/>
+<path d="${wall}" fill="url(#boards)" fill-rule="evenodd"/>
+<path d="${wall}" fill="url(#shade)" fill-rule="evenodd"/>
+<rect x="${hx}" y="${hy}" width="7" height="${hh}" fill="var(--trim)"/>
+<rect x="${hx+hw-7}" y="${hy}" width="7" height="${hh}" fill="var(--trim)"/>
+<path d="M${dl-2} ${g} V${g-dh-2} H${dl+dw+2} V${g} M${dr-2} ${g} V${g-dh-2} H${dr+dw+2} V${g}" fill="none" stroke="var(--trim)" stroke-width="4"/>
+${wins}
+<rect x="${sx}" y="${sy}" width="${sw}" height="${sh}" fill="var(--trim)"/>
+<text x="${hx+hw/2}" y="${sy+sh/2}" text-anchor="middle" dominant-baseline="central" fill="#a3281c" font-size="${fs}" font-weight="800" letter-spacing=".12em" font-family="Archivo, sans-serif">BRUKET</text>
+<rect x="${hx-6}" y="${hy-5}" width="${hw+12}" height="7" fill="var(--roof)"/>
+${roof}
+${labels}`;
+  items=[...s.querySelectorAll('.it')].map(el=>({el,m:el.children[0],n:el.children[1]}));
+};
+const place=()=>{
+  if(!G||!items.length)return;
+  const mid=G.hx+G.hw/2,L=items.length*SP;
+  items.forEach((it,i)=>{
+    const x=((i*SP+off)%L+L)%L-SP;
+    it.el.setAttribute('transform',`translate(${x.toFixed(1)} ${G.g-12})`);
+    const neat=x>mid;
+    it.m.style.display=neat?'none':'';
+    it.n.style.display=neat?'':'none';
+  });
+};
+const tick=t=>{
+  if(lastT)off+=Math.min(t-lastT,100)/1000*SPEED;
+  lastT=t;
+  place();
+  raf=requestAnimationFrame(tick);
+};
+const start=()=>{
+  cancelAnimationFrame(raf);
+  lastT=0;
+  if(mq.matches){place();return}
+  raf=requestAnimationFrame(tick);
+};
+const sceneRO=new ResizeObserver(()=>{draw();place()});
+sceneRO.observe(box);
+mq.addEventListener('change',start);
+start();
+
+const btn=document.getElementById('copy');
+const addr=document.getElementById('addr');
+btn.addEventListener('click',async()=>{
+  try{await navigator.clipboard.writeText(addr.textContent.trim());btn.textContent='Kopierad'}
+  catch(e){const sel=getSelection();const rg=document.createRange();rg.selectNodeContents(addr);sel.removeAllRanges();sel.addRange(rg);btn.textContent='Markerad, kopiera med Ctrl+C'}
+  setTimeout(()=>{btn.textContent='Kopiera adressen'},2500);
+});
+}
+</script>
+</body>
+</html>
